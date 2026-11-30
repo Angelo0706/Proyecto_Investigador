@@ -146,4 +146,44 @@
   en niveles bajos y el mejor recall en niveles altos
 
 
+## EXP-002 — Introduccion de la distancia PB como metrica (ST normalizadas 0-1)
+### Objetivo
+Comparar el rendimiento de los CAE expertos entrenados con MSE y PB
+para identificar inconsistencias en el censo de parcelas agrícolas.
+
+### Experimento
+Se evaluaron cuatro configuraciones:
+
+| Clase       | PB/PB | MSE/PB | MSE/MSE | PB/MSE |
+|-------------|------:|-------:|--------:|-------:|
+| Alfalfa     | 0.940 | 0.952  | 0.930   | 0.929  |
+| Carrot      | 0.589 | 0.650  | 0.658   | 0.633  |
+| Chickpea    | 0.022 | 0.028  | 0.032   | 0.028  |
+| Cotton      | 0.840 | 0.852  | 0.836   | 0.837  |
+| Fallow      | 0.217 | 0.213  | 0.713   | 0.663  |
+| Maize       | 0.636 | 0.715  | 0.732   | 0.709  |
+| Onion       | 0.171 | 0.171  | 0.181   | 0.199  |
+| Pepper      | 0.379 | 0.487  | 0.188   | 0.197  |
+| Potato      | 0.224 | 0.230  | 0.211   | 0.201  |
+| Pumpkin     | 0.291 | 0.416  | 0.383   | 0.286  |
+| Quinoa      | 0.699 | 0.758  | 0.886   | 0.850  |
+| SugarBeet   | 0.820 | 0.894  | 0.884   | 0.816  |
+| Sunflower   | 0.689 | 0.751  | 0.800   | 0.705  |
+| SweetPotato | 0.390 | 0.437  | 0.387   | 0.358  |
+| Tomato      | 0.536 | 0.575  | 0.601   | 0.578  |
+| Wheat       | 0.692 | 0.740  | 0.726   | 0.680  |
+| **TOTAL**   | **0.723** | **0.759** | **0.760** | **0.738** |
+
+| Entrenamiento | Evaluación | Separabilidad |
+|---|---|---:|
+| PB | PB | 72.3 % |
+| PB | MSE | 75.9 % |
+| MSE | MSE | 76.0 % |
+| MSE | PB | 73.8 % |
+
+### Conclusión
+MSE/MSE obtuvo la mayor separabilidad global (76.0 %).
+La comparación se realizó sobre 16 cultivos disponibles.
+Barley, Oats y Rice quedaron excluidos por falta de modelos.
+
 
