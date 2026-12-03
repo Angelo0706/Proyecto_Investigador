@@ -187,3 +187,42 @@ La comparación se realizó sobre 16 cultivos disponibles.
 Barley, Oats y Rice quedaron excluidos por falta de modelos.
 
 
+---
+
+## EXP-003 — CAE PBLoss backscatter BT=4
+
+**Fecha:** 2026-12-03  
+**Estado:** Resultados parciales (entrenamiento BT=4 completado)
+
+### Configuración
+
+Sensor Sentinel-1 Sevilla 2017 
+Features VV + VH backscatter (amplitud lineal, sin normalizar) 
+Clases activas 16 
+Split  50/50 por parcelas sin solape train/test 
+Arquitectura CAE Conv1D, 2 canales × 61 timesteps 
+Bottleneck dim  4 
+Pasadas FARMSAR  10 
+Función de pérdida  PBLoss (Sica et al. 2015) 
+Margen de decisión  DELTA = 0.00 (argmin directo, sin margen) 
+MIN_MUESTRAS_CLASE 500
+
+### Resultados
+
+Parcelas fiables identificadas | 1368 / 1777 (77.0 %) |
+EXP-001 referencia (MSE + margen relativo 20 %) | 1240 / 1777 (69.8 %)
+Mejora sobre EXP-001 +128 parcelas (+7.2 pp)
+
+**Rango matriz PB (BT=4):** 86 – 113  
+**Rango matriz PB (BT=1):** 86 – 98 (menor discriminación)
+
+### Diferencias respecto a EXP-001
+
+1. **Función de pérdida:** PBLoss en lugar de MSE — mide divergencia entre distribuciones Gamma de amplitud SAR
+2. **Sin margen relativo:** El margen absoluto PB tiene mediana 0.86 unidades sobre una base de ~87; cualquier delta colapsa el número de parcelas fiables (DELTA=2.0 → solo 34 parcelas). Se usa argmin directo.
+3. **Bottleneck = 4:** Mayor capacidad de representación; rango PB más amplio y mejor discriminación entre clases
+
+### Observación sobre clases problemáticas
+
+- **Fallow y Chickpea** permanecen como clases difíciles independientemente del BT: señal SAR ambigua, alta tasa de purga en entrenamiento (Fallow ~81.5 %, Onion ~71.1 %)
+- El BT=4 mejora la separabilidad espectral general pero no resuelve la ambigüedad intrínseca de estas clases
