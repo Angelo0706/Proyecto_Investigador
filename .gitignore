@@ -1,0 +1,12 @@
+# Datos y modelos pesados
+2017/
+2019/
+
+# Archivos generados automáticamente
+CODIGOS/__pycache__/
+CODIGOS/.vscode/
+
+# Archivos sueltos que no son código
+*.pdf
+*.md.pdf
+Git.txt
