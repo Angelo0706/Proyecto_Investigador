@@ -1,6 +1,6 @@
 # Registro de Experimentos — FARMSAR Sevilla 2017
 
-## EXP-001 — Línea base backscatter
+## EXP-001 — FARMSAR backscatter baseline - implementación inicial
 **Fecha:** 2024-11-18
 **Estado:** ✅ Completado — 7/7 niveles
 **Objetivo:** Reproducir y comparar con Di Martino et al. 2023
