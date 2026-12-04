@@ -226,3 +226,67 @@ Mejora sobre EXP-001 +128 parcelas (+7.2 pp)
 
 - **Fallow y Chickpea** permanecen como clases difíciles independientemente del BT: señal SAR ambigua, alta tasa de purga en entrenamiento (Fallow ~81.5 %, Onion ~71.1 %)
 - El BT=4 mejora la separabilidad espectral general pero no resuelve la ambigüedad intrínseca de estas clases
+
+---
+
+## EXP-004 — CAE MSELoss backscatter BT=4
+
+**Fecha:** 2026-12-04
+**Estado:** Entrenamiento completado — validación pendiente
+
+### Configuración
+
+Sensor Sentinel-1 Sevilla 2017
+Features VV + VH backscatter (valores en dB, normalizados)
+Clases activas 16
+Split 50/50 por parcelas sin solape train/test
+Arquitectura CAE Conv1D, 2 canales × 61 timesteps
+Bottleneck dim 4
+Pasadas FARMSAR 10
+Función de pérdida MSELoss
+Margen de decisión Margen relativo MSE (igual que EXP-001)
+MIN_MUESTRAS_CLASE 500
+
+### Objetivo
+
+Réplica de EXP-001 con BT=4 para aislar el efecto del bottleneck
+respecto a EXP-001 (MSE BT=1) y EXP-003 (PB BT=4).
+
+### Resultados de separabilidad (% píxeles con argmin correcto)
+
+| Clase       | MSE BT=1 (EXP-001) | MSE BT=4 (EXP-004) | PB BT=1 (EXP-003*) | PB BT=4 (EXP-003) |
+|-------------|-------------------:|-------------------:|-------------------:|------------------:|
+| Alfalfa     | 93.0%              | 77.9%              | 90.8%              | 85.3%             |
+| Carrot      | 65.8%              | 49.2%              | 74.5%              | 57.5%             |
+| Chickpea    |  3.2%              |  2.8%              |  3.5%              |  3.0%             |
+| Cotton      | 83.6%              | 95.2%              | 67.1%              | 92.9%             |
+| Fallow      | 71.3%              | 31.8%              |  6.0%              |  0.0%             |
+| Maize       | 73.2%              | 87.0%              | 78.2%              | 91.5%             |
+| Onion       | 18.1%              | 39.1%              | 19.9%              | 14.7%             |
+| Pepper      | 18.8%              | 17.6%              | 57.1%              | 26.2%             |
+| Potato      | 21.1%              | 16.8%              | 58.2%              | 19.2%             |
+| Pumpkin     | 38.3%              | 48.9%              | 44.5%              |  7.9%             |
+| Quinoa      | 88.6%              | 75.6%              | 88.9%              | 33.9%             |
+| SugarBeet   | 88.4%              | 58.7%              | 95.5%              | 96.0%             |
+| Sunflower   | 80.0%              | 73.1%              | 85.1%              | 74.2%             |
+| SweetPotato | 38.7%              |  9.5%              | 32.3%              | 20.3%             |
+| Tomato      | 60.1%              | 71.5%              | 43.7%              | 76.7%             |
+| Wheat       | 72.6%              | 90.4%              | 83.9%              | 86.4%             |
+| **GLOBAL**  | **57.2%**          | **52.8%**          | **58.1%**          | **49.1%**         |
+
+*PB BT=1: modelos EXP-003 con bottleneck=1, evaluados con PBLoss sobre dataset de amplitud.
+
+### Observaciones
+
+- Aumentar BT de 1 a 4 **no mejora** la separabilidad global en ninguna métrica:
+  MSE: 57.2% → 52.8% (−4.4 pp); PB: 58.1% → 49.1% (−9.0 pp)
+- **PB BT=1 es la configuración con mayor separabilidad global** (58.1%),
+  ganando en 11 de 16 clases frente a MSE BT=1
+- **Excepción estructural — Fallow:** amplitud SAR cercana a 0 → ratios
+  x/y o y/x muy grandes → PBLoss numéricamente inestable para esta clase
+- BT=4 mejora clases con señal SAR fuerte y bien diferenciada
+  (Cotton, Maize, Wheat, Tomato) pero perjudica clases de señal débil o
+  ambigua (Fallow, Quinoa, SweetPotato, Pumpkin)
+- La separabilidad a nivel de píxel y el número de parcelas fiables no son
+  equivalentes: EXP-003 (PB BT=4) obtuvo más parcelas fiables (1368)
+  que EXP-001 (MSE BT=1, 1240) a pesar de menor separabilidad global
