@@ -276,6 +276,14 @@ respecto a EXP-001 (MSE BT=1) y EXP-003 (PB BT=4).
 
 *PB BT=1: modelos EXP-003 con bottleneck=1, evaluados con PBLoss sobre dataset de amplitud.
 
+### Resultados
+
+Parcelas fiables identificadas | 1222 / 1777 (68.7 %)
+EXP-001 referencia (MSE BT=1) | 1240 / 1777 (69.8 %)
+EXP-003 referencia (PB BT=4)  | 1368 / 1777 (77.0 %)
+Diferencia vs EXP-001: −18 parcelas (−1.1 pp)
+Diferencia vs EXP-003: −146 parcelas (−8.3 pp)
+
 ### Observaciones
 
 - Aumentar BT de 1 a 4 **no mejora** la separabilidad global en ninguna métrica:
